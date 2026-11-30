@@ -30,4 +30,4 @@ I am currently an undergraduate student at the University of Delaware and am stu
 
 ## Contact
 
-- LinkedIn: (paste your LinkedIn link here, or delete this line)
+- LinkedIn: https://www.linkedin.com/in/dylan-jameson-bryan/
