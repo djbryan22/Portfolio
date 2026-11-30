@@ -3,7 +3,8 @@
 **Finance Major - FinTech Minor · Future data analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
-(Your photo goes here.)
+<img width="200" alt="my_photo" src="https://github.com/user-attachments/assets/bad92285-7d3a-49e0-9505-2d04dd6644d4" />
+
 
 ## About me
 
