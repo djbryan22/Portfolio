@@ -1,6 +1,6 @@
 # Hi, I'm Dylan Bryan
 
-**Finance Major; FinTech Minor · Future data analyst**
+**Finance Major - FinTech Minor · Future data analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
 (Your photo goes here.)
