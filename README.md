@@ -11,17 +11,6 @@
 <!-- Mission 1: replace the line below with 2 or 3 sentences about you. -->
 I am currently an undergraduate student at the University of Delaware and am studying in the Lerner College of Business and Economics. I’m a motivated student with a growing interest in finance, analytics, and operations. I enjoy solving problems, working with data, and finding ways to improve processes and results.
 
-## My skills
-
-<!-- Mission 1: change each number. 1 = just starting, 5 = expert. -->
-
-| Skill | My level (1–5) |
-| --- | --- |
-| Excel | 4 |
-| Python | 2 |
-| Data visualization | 2 |
-| Machine learning | 2 |
-| Presenting to a team | 4 |
 
 ## My projects
 
