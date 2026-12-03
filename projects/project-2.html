@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dylan Bryan's random forest machine learning project.">
+    <title>Can a Team of Trees Beat One Tree? | Dylan Bryan</title>
+
+    <style>
+        :root {
+            --navy: #14283f;
+            --blue: #315b78;
+            --background: #f5f7fa;
+            --white: #ffffff;
+            --text: #273444;
+            --muted: #718096;
+            --border: #e4e9ef;
+            --accent: #dce8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         Roboto, Helvetica, Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1050px, 90%);
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        nav {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--navy);
+            font-size: 20px;
+            font-weight: 750;
+            letter-spacing: -0.5px;
+        }
+
+        .back-link {
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: var(--navy);
+        }
+
+        /* Hero */
+
+        .hero {
+            background: var(--navy);
+            color: white;
+            padding: 75px 0;
+        }
+
+        .eyebrow {
+            color: #a9c5d9;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 54px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            max-width: 800px;
+            margin-bottom: 18px;
+        }
+
+        .hero-description {
+            color: #b9c8d6;
+            font-size: 16px;
+            max-width: 650px;
+        }
+
+        .project-label {
+            display: inline-block;
+            margin-top: 25px;
+            background: rgba(255,255,255,0.1);
+            color: #d0dce6;
+            padding: 7px 14px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        /* Main Content */
+
+        main {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 27px;
+            color: var(--navy);
+            letter-spacing: -0.6px;
+            margin-bottom: 28px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 42px;
+            height: 3px;
+            background: var(--blue);
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 27px;
+            transition: 0.2s;
+        }
+
+        .info-card:hover {
+            border-color: #b7c9d8;
+            transform: translateY(-2px);
+        }
+
+        .card-label {
+            color: #849bad;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .info-card h2 {
+            color: var(--navy);
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: #596777;
+            font-size: 15px;
+        }
+
+        /* Tools */
+
+        .tools-card {
+            grid-column: 1 / -1;
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .tool-tag {
+            background: var(--accent);
+            color: var(--blue);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--navy);
+            color: #aebdca;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .hero {
+                padding: 55px 0;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            main {
+                padding: 45px 0;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tools-card {
+                grid-column: auto;
+            }
+
+            .info-card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-content">
+            <a href="../index.html" class="back-link">
+                ← Back to my portfolio
+            </a>
+
+            <span class="logo">Dylan Bryan.</span>
+        </div>
+    </nav>
+
+    <!-- Project Header -->
+    <header class="hero">
+        <div class="container">
+
+            <div class="eyebrow">Project 03 | Data Analytics</div>
+
+            <h1>Can a Team of Trees Beat One Tree?</h1>
+
+            <p class="hero-description">
+                Using a random forest model to predict customer churn
+                and compare its performance with a single decision tree.
+            </p>
+
+            <span class="project-label">
+                Random Forest Classification
+            </span>
+
+        </div>
+    </header>
+
+    <!-- Project Details -->
+    <main>
+        <div class="container">
+
+            <h2 class="section-title">Project Overview</h2>
+
+            <div class="cards-grid">
+
+                <!-- Business Question -->
+                <article class="info-card">
+                    <div class="card-label">01 / Business Question</div>
+
+                    <h2>What Was the Goal?</h2>
+
+                    <p>
+                        Can we predict customer churn more accurately
+                        than with a single decision tree?
+                    </p>
+                </article>
+
+                <!-- What I Did -->
+                <article class="info-card">
+                    <div class="card-label">02 / What I Did</div>
+
+                    <h2>Random Forest Modeling</h2>
+
+                    <p>
+                        I trained a random forest: hundreds of decision
+                        trees that each vote, and the majority wins.
+                    </p>
+                </article>
+
+                <!-- What I Found -->
+                <article class="info-card">
+                    <div class="card-label">03 / What I Found</div>
+
+                    <h2>Comparing Model Performance</h2>
+
+                    <p>
+                        The forest was more accurate on new customers
+                        than one tree, because the trees' mistakes
+                        cancel out.
+                    </p>
+                </article>
+
+                <!-- Why It Matters -->
+                <article class="info-card">
+                    <div class="card-label">04 / Why It Matters</div>
+
+                    <h2>Business Impact</h2>
+
+                    <p>
+                        Better predictions mean the company calls the
+                        right customers and wastes less money.
+                    </p>
+                </article>
+
+                <!-- Tools -->
+                <article class="info-card tools-card">
+                    <div class="card-label">05 / Tools</div>
+
+                    <h2>Technologies Used</h2>
+
+                    <div class="tools-list">
+                        <span class="tool-tag">Python</span>
+                        <span class="tool-tag">scikit-learn</span>
+                        <span class="tool-tag">RandomForestClassifier</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Dylan Bryan. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
